@@ -6,13 +6,14 @@ on:
   pull_request:
     branches: [main]
 
+permissions: {}
+
 jobs:
   ci:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
-    env:
-      # secrets は if: で直接参照できないため env にマップして判定する。
-      # fork からの PR では token が空になりアップロードはスキップされる。
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     steps:
       - uses: actions/checkout@v7
 
@@ -37,10 +38,10 @@ jobs:
         run: bun run test:coverage
 
       - name: Upload coverage to Codecov
-        if: ${{ env.CODECOV_TOKEN != '' }}
+        if: ${{ github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository }}
         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
-          token: ${{ env.CODECOV_TOKEN }}
+          use_oidc: true
           files: ./coverage/lcov.info
           fail_ci_if_error: true
 
