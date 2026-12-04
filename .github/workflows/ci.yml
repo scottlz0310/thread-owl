@@ -6,8 +6,12 @@ on:
   pull_request:
     branches: [main]
 
+permissions: {}
+
 jobs:
   ci:
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     env:
       # secrets は if: で直接参照できないため env にマップして判定する。
