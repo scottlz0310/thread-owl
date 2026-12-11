@@ -16,7 +16,7 @@
   "dependencies": {
     "@hono/node-server": "^2.1.11",
     "@modelcontextprotocol/node": "^2.1.2",
-    "@modelcontextprotocol/server": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.5.0",
     "@octokit/auth-app": "^8.3.1",
     "@octokit/graphql": "^9.0.6",
     "@octokit/rest": "^22.0.1",
@@ -27,8 +27,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@modelcontextprotocol/client": "^2.4.0",
-    "@modelcontextprotocol/core": "^2.4.0",
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/core": "^2.5.0",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
     "lefthook": "^2.3.2",
