@@ -53,10 +53,16 @@ GitHub
 
 ## 動作要件
 
-- Node.js >= 26.8.1
-- Bun
+- [mise](https://mise.jdx.dev/)（開発に使う Node.js と Bun の版は `mise.toml`）
+- 実行に必要な Node.js の下限は `package.json` の `engines`
 
 ## セットアップ
+
+```bash
+mise install   # mise.toml の Node.js と Bun を入れる
+```
+
+`mise install` だけでは、Node.js と Bun は PATH に入らない。[mise の公式手順](https://mise.jdx.dev/getting-started.html#_4-activate-mise)でシェルを有効化する。有効化しない場合は、以降のコマンド（開発コマンドと[ローカル実行](docs/operations.md#ローカル実行)を含む）の先頭に `mise exec --` を付ける（例: `mise exec -- bun install`）。Git フック（lefthook）も `bun` を PATH から呼ぶため、コミットする開発環境では有効化を勧める。
 
 ```bash
 bun install

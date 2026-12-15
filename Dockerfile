@@ -1,4 +1,4 @@
-# Bun バイナリのみを公式イメージから取得する（.bun-version と同じ version に固定する）。
+# Bun バイナリのみを公式イメージから取得する（mise.toml と同じ version に固定する）。
 FROM oven/bun:1.4.5-alpine AS bun
 
 FROM node:26.15.0-alpine AS builder
