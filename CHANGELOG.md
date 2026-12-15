@@ -4,7 +4,7 @@
 
 ### Added
 
-- `mise.toml` と Dockerfile の Node.js / Bun の版が一致することを、CI と commit 時に検査する（共有 lint の `version-lint`）。Renovate が片方だけを先に更新した状態では、マージされない。
+- `mise.toml` と Dockerfile の Node.js / Bun の版が一致することを、CI と commit 時に検査する（共有 lint の `version-lint`）。Renovate が片方だけを先に更新した状態では、マージされない。このチェックと `ci` は、`main` の ruleset（`main-required-checks`）で必須にしている。
 
 ### Fixed
 
