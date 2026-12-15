@@ -1,0 +1,22 @@
+name: Version Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  version-lint:
+    name: mise.toml / Dockerfile version lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: scottlz0310/.github/actions/version-lint@a5ce440a0032560375b8470b3cdd3ec76c3e6a66 # v2.2.0
