@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `mise.toml` と Dockerfile の Node.js / Bun の版が一致することを、CI と commit 時に検査する（共有 lint の `version-lint`）。Renovate が片方だけを先に更新した状態では、マージされない。
+
 ### Fixed
 
 - GitHub Actions の CI にジョブ単位の最小権限を明示し、Code scanning の権限未指定の指摘に対応。
