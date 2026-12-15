@@ -22,6 +22,8 @@
 
 ## ローカル実行
 
+先に [README のセットアップ](../README.md#セットアップ)で `mise install` を実行し、シェルを有効化する。有効化しない場合は、各コマンドの先頭に `mise exec --` を付ける。
+
 ```bash
 bun install
 cp .env.example .env
