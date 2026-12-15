@@ -53,12 +53,13 @@ GitHub
 
 ## 動作要件
 
-- Node.js >= 26.8.1
-- Bun
+- [mise](https://mise.jdx.dev/)（開発に使う Node.js と Bun の版は `mise.toml`）
+- 実行に必要な Node.js の下限は `package.json` の `engines`
 
 ## セットアップ
 
 ```bash
+mise install   # mise.toml の Node.js と Bun を入れる
 bun install
 cp .env.example .env
 # .env に GitHub App の認証情報を記入する
