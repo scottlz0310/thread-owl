@@ -64,6 +64,8 @@ mise install   # mise.toml の Node.js と Bun を入れる
 
 `mise install` だけでは、Node.js と Bun は PATH に入らない。[mise の公式手順](https://mise.jdx.dev/getting-started.html#_4-activate-mise)でシェルを有効化する。有効化しない場合は、以降のコマンド（開発コマンドと[ローカル実行](docs/operations.md#ローカル実行)を含む）の先頭に `mise exec --` を付ける（例: `mise exec -- bun install`）。Git フック（lefthook）も `bun` を PATH から呼ぶため、コミットする開発環境では有効化を勧める。
 
+`mise.toml` か Dockerfile を変更するコミットでは、両者の版の一致を [共有 lint](https://github.com/scottlz0310/.github/blob/main/lint/README.md) で検査するため、Docker の起動が必要になる。
+
 ```bash
 bun install
 cp .env.example .env
