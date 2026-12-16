@@ -63,8 +63,7 @@ export interface ReaderSnapshot {
 }
 
 export type ProjectAllowlist =
-  | { state: "absent" }
-  | { state: "present"; logins: readonly string[] };
+  { state: "absent" } | { state: "present"; logins: readonly string[] };
 
 // 取得中に PR の commit が動いたときに source が投げる。
 export class SnapshotMovedError extends Error {

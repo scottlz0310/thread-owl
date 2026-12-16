@@ -35,8 +35,7 @@ export const readPrCommentsInputSchema = {
 type ReadPrCommentsInput = z.infer<z.ZodObject<typeof readPrCommentsInputSchema>>;
 
 export type ReadPrCommentsResult =
-  | { isError: false; payload: ReaderOutput }
-  | { isError: true; payload: ErrorEnvelope };
+  { isError: false; payload: ReaderOutput } | { isError: true; payload: ErrorEnvelope };
 
 // ゲートが止めたときは、契約の envelope を返す。GitHub の認証・通信の失敗などは、そのまま throw する
 // （ゲートの code に置き換えない）。
