@@ -1,9 +1,10 @@
-# mise.toml と Dockerfile の版の一致は、共有の hook で検査する（Docker が必要）。
-# ref は .github/workflows/version-lint.yml の action と同じ版にする。
+# ワークフローの検査と、mise.toml と Dockerfile の版の一致は、共有の hook で検査する（Docker が必要）。
+# ref は .github/workflows/workflow-lint.yml と version-lint.yml の action と同じ版にする。
 remotes:
   - git_url: https://github.com/scottlz0310/.github
     ref: v2.2.0
     configs:
+      - lefthook/workflow-lint.yml
       - lefthook/version-lint.yml
 
 pre-commit:

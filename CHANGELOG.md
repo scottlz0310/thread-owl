@@ -4,6 +4,7 @@
 
 ### Added
 
+- 共有 lint の `workflow-lint` を、commit 時（lefthook）と CI に導入した。ワークフローの構文と意味を検査する（`version-lint` は導入済み）。
 - README が MIT と明記しているライセンスの全文を、`LICENSE` として追加した。
 - `mise.toml` と Dockerfile の Node.js / Bun の版が一致することを、CI と commit 時に検査する（共有 lint の `version-lint`）。Renovate が片方だけを先に更新した状態では、マージされない。このチェックと `ci` は、`main` の ruleset（`main-required-checks`）で必須にしている。
 
