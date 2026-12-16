@@ -13,6 +13,7 @@
 
 ### Changed
 
+- `.gitignore` に `.env.*`（`.env.example` は除く）を追加し、`.env.production` などの環境変数ファイルを誤ってコミットしないようにした。
 - Node.js と Bun の版の指定を、`.node-version` / `.bun-version` から `mise.toml` に移した。CI と Release も `mise.toml` から版を入れる。開発環境の準備には `mise install` を使う。
 - `bunfig.toml` に `minimumReleaseAge = 259200`（3 日）を追加し、公開から 3 日未満の版を bun が新規に解決しないようにした。lock file maintenance は Renovate の minimumReleaseAge を回避するための防御で、frozen install には影響しない。
 

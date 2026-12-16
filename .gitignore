@@ -5,3 +5,7 @@ coverage/
 *.local
 .DS_Store
 *.pem
+
+# 環境変数（テンプレートだけ追跡する）
+.env.*
+!.env.example
