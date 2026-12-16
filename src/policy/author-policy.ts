@@ -63,11 +63,7 @@ export function pullRequestOrigin(pr: Pick<PullRequest, "author" | "head">): Pul
 }
 
 export type OriginRejectionReason =
-  | "author_allowlist_empty"
-  | "author_unknown"
-  | "author_not_allowed"
-  | "head_repo_unknown"
-  | "fork";
+  "author_allowlist_empty" | "author_unknown" | "author_not_allowed" | "head_repo_unknown" | "fork";
 
 export type OriginDecision = { allowed: true } | { allowed: false; reason: OriginRejectionReason };
 

@@ -28,10 +28,7 @@ export interface RequiredStatusCheckDiagnostics {
 }
 
 export type RequiredStatusCheckErrorReason =
-  | "configuration"
-  | "sha_mismatch"
-  | "missing"
-  | "not_successful";
+  "configuration" | "sha_mismatch" | "missing" | "not_successful";
 
 export class RequiredStatusCheckError extends Error {
   readonly reason: RequiredStatusCheckErrorReason;

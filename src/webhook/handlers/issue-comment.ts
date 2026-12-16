@@ -24,9 +24,7 @@ export interface IssueCommentHandlerDeps {
 }
 
 export type CommenterRejection =
-  | "author_allowlist_empty"
-  | "commenter_unknown"
-  | "commenter_not_allowed";
+  "author_allowlist_empty" | "commenter_unknown" | "commenter_not_allowed";
 
 export type CommentOriginRejection = CommenterRejection | OriginRejectionReason;
 
