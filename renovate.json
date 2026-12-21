@@ -12,9 +12,8 @@
   ],
   "packageRules": [
     {
-      "description": "Keep @types/node in the PR of the Node.js runtime, which languages/nodejs-docker groups for mise.toml and the Dockerfile",
       "groupName": "Node.js runtime",
-      "matchPackageNames": ["@types/node"]
+      "matchPackageNames": ["node", "@types/node"]
     }
   ]
 }
