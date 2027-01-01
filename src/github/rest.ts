@@ -44,16 +44,26 @@ export interface InlineComment {
   body: string;
 }
 
+/** GitHub API 呼び出しの失敗。status は呼び出し側が「拒否された」と「結果不明」を区別するために使う。 */
+export class GitHubApiError extends Error {
+  readonly status: number | undefined;
+
+  constructor(operation: string, cause: unknown) {
+    const status = (cause as { status?: number }).status;
+    super(`GitHub API ${operation} failed${status !== undefined ? ` (status ${status})` : ""}`, {
+      cause,
+    });
+    this.name = "GitHubApiError";
+    this.status = status;
+  }
+}
+
 // Octokit 呼び出しを共通ラップし、失敗時に操作名と HTTP status をコンテキストとして付与する。
 async function request<T>(operation: string, fn: () => Promise<T>): Promise<T> {
   try {
     return await fn();
   } catch (cause) {
-    const status = (cause as { status?: number }).status;
-    throw new Error(
-      `GitHub API ${operation} failed${status !== undefined ? ` (status ${status})` : ""}`,
-      { cause },
-    );
+    throw new GitHubApiError(operation, cause);
   }
 }
 
@@ -119,13 +129,18 @@ export interface ListedPost {
   createdAt: string;
 }
 
+export interface ListedIssueComment extends ListedPost {
+  // 投稿に使われた GitHub App の id。App 以外の投稿では null。
+  appId: number | null;
+}
+
 // PR の issue comment を全件（ページネーションを完了して）返す。投稿の照合（相関マーカーの検索）に使う。
 export async function listIssueComments(
   client: GitHubClient,
   owner: string,
   repo: string,
   prNumber: number,
-): Promise<ListedPost[]> {
+): Promise<ListedIssueComment[]> {
   const comments = await request("issues.listComments", () =>
     client.rest.paginate(client.rest.issues.listComments, {
       owner,
@@ -139,6 +154,7 @@ export async function listIssueComments(
     body: c.body ?? "",
     authorLogin: c.user?.login ?? null,
     createdAt: c.created_at,
+    appId: c.performed_via_github_app?.id ?? null,
   }));
 }
 

@@ -2,6 +2,7 @@
 
 import { assertRepoWritable } from "../policy/allowlist.js";
 import type { GitHubClient } from "./client.js";
+import { createConfirmedIssueComment } from "./confirmed-comment.js";
 import {
   RequiredStatusCheckError,
   type RequiredStatusCheckVerification,
@@ -10,7 +11,6 @@ import {
 import type { PullRequest, PullRequestFile } from "./rest.js";
 import {
   approvePullRequest,
-  createIssueComment,
   createReviewComment,
   getPullRequest,
   listPullRequestFiles,
@@ -61,12 +61,19 @@ export async function postSummaryComment(
 ): Promise<number> {
   assertNoVerdictContent(body);
   assertRepoWritable(ctx.allowedRepos, owner, repo);
-  const commentId = await createIssueComment(ctx.client, owner, repo, prNumber, body);
+  const { commentId, confirmedByReadback } = await createConfirmedIssueComment(
+    ctx,
+    owner,
+    repo,
+    prNumber,
+    body,
+  );
   auditWrite(ctx.logger, "summary_comment", {
     owner,
     repo,
     prNumber,
     commentId,
+    confirmedByReadback,
     bodyLength: body.length,
   });
   return commentId;
@@ -81,8 +88,6 @@ export async function postReviewVerdict(
   prNumber: number,
   headSha: string,
   summary: string,
-  // 結果索引との相関マーカー。固定書式の末尾に別の行として足す（照合規則は 3 行の一致だけを見るため影響しない）。
-  marker?: string,
 ): Promise<number> {
   assertFullCommitSha(headSha);
   normalizeVerdictSummary(summary);
@@ -131,14 +136,21 @@ export async function postReviewVerdict(
       `Base branch changed during Verdict verification: expected ${pr.base.ref} but PR #${prNumber} base is ${latestPr.base.ref}`,
     );
   }
-  const verdictBody = buildVerdictBody(summary, headSha);
-  const body = marker === undefined ? verdictBody : `${verdictBody}\n\n${marker}`;
-  const commentId = await createIssueComment(ctx.client, owner, repo, prNumber, body);
+  const body = buildVerdictBody(summary, headSha);
+  // 投稿時に末尾へ足されるマーカーは別の行なので、3 行の一致だけを見る照合規則には影響しない。
+  const { commentId, confirmedByReadback } = await createConfirmedIssueComment(
+    ctx,
+    owner,
+    repo,
+    prNumber,
+    body,
+  );
   auditWrite(ctx.logger, "review_verdict", {
     owner,
     repo,
     prNumber,
     commentId,
+    confirmedByReadback,
     headSha,
     requiredCheckCount: verification.requiredCheckCount,
     bodyLength: body.length,

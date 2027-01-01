@@ -516,6 +516,7 @@ bunx mcp-resource-subscriber   --url http://localhost:3000/mcp   --uri review://
 - **`enqueue_review` の直後に subscriber を起動する**。`resources/list` には状態を保持している PR だけが載るため、
   enqueue 前に起動すると `RESOURCE_NOT_FOUND` になる。`pending` 初期化は過去ラウンドの `reviewed` / `approved` による誤検知を防ぐ
 - `post_summary_comment` / `post_review_verdict` / `approve_pull_request` の GitHub への書き込みが終わる前に `enqueue_review` で次ラウンドが始まった場合、その完了は古いラウンドのものとして**記録も通知もしない**（新ラウンドの `pending` を上書きして誤検知させないため）
+- `post_summary_comment` / `post_review_verdict` の投稿が 5xx・タイムアウト・接続断で失敗した場合は、**再投稿せずに** PR のコメントを 1 回だけ読み戻す。自分の App が投稿した、今回の投稿のマーカー（本文末尾の `<!-- thread-owl:post:v1:<UUID> -->`）を持つコメントがあれば、上の表のとおり完了を記録し、`review.comment_confirmed_by_readback` を warn で残す。見つからない・読み戻しに失敗した場合は `comment creation is unconfirmed` のエラーを返し、状態は `pending` のままになる。4xx は作成されていないので読み戻さない
 - 通知・`resources/list` の URI は owner / repo を**小文字に正規化**する。`subscriptions/listen` の URI 照合は完全一致のため、`--uri` も小文字で指定する（`resources/read` は大文字小文字を区別しない）
 - `finalText` の `status` が `reviewed` / `approved` であることを確認してから、review-response 系の対応（修正・返信・再レビュー依頼）へ進む
 - 状態は in-memory で直近 100 PR 分のみ保持する。Thread Owl の再起動や上限超過で失われるため、`RESOURCE_NOT_FOUND` になった場合は `enqueue_review` からやり直す

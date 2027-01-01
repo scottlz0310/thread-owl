@@ -99,7 +99,7 @@ describe("postSummaryComment", () => {
       owner: "o",
       repo: "r",
       issue_number: 7,
-      body: "summary body",
+      body: expect.stringMatching(/^summary body\n\n<!-- thread-owl:post:v1:[0-9a-f-]{36} -->$/),
     });
     expect(logger.info).toHaveBeenCalledWith(
       "review.summary_comment",
@@ -322,15 +322,19 @@ describe("postReviewVerdict", () => {
         owner: "o",
         repo: "r",
         issue_number: 7,
-        body: [
-          "## @thread-owl Review Verdict: APPROVED",
-          "",
-          "本文",
-          "",
-          "---",
-          `- Reviewed HEAD SHA: \`${headSha}\``,
-          "- Status: `READY_TO_MERGE`",
-        ].join("\n"),
+        body: expect.stringContaining(
+          [
+            "## @thread-owl Review Verdict: APPROVED",
+            "",
+            "本文",
+            "",
+            "---",
+            `- Reviewed HEAD SHA: \`${headSha}\``,
+            "- Status: `READY_TO_MERGE`",
+            "",
+            "<!-- thread-owl:post:v1:",
+          ].join("\n"),
+        ),
       }),
     );
     expect(ctx.logger.info).toHaveBeenCalledWith(
@@ -342,12 +346,11 @@ describe("postReviewVerdict", () => {
   it("相関マーカーは固定書式の末尾に別の行として付き、照合規則の 3 行はちょうど 1 行ずつのまま", async () => {
     const createComment = vi.fn().mockResolvedValue({ data: { id: 101 } });
     const ctx = makeCtx(headSha, createComment);
-    const marker = "<!-- thread-owl:cycle test-marker -->";
 
-    await postReviewVerdict(ctx, "o", "r", 7, headSha, "本文", marker);
+    await postReviewVerdict(ctx, "o", "r", 7, headSha, "本文");
 
     const body = createComment.mock.calls[0][0].body as string;
-    expect(body.endsWith(`\n\n${marker}`)).toBe(true);
+    expect(body).toMatch(/\n\n<!-- thread-owl:post:v1:[0-9a-f-]{36} -->$/);
     const lines = body.split("\n");
     const count = (re: RegExp) => lines.filter((line) => re.test(line)).length;
     expect(count(/^## @thread-owl Review Verdict: APPROVED$/)).toBe(1);

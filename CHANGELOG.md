@@ -10,6 +10,7 @@
 
 ### Fixed
 
+- `post_review_verdict` / `post_summary_comment` で、GitHub への投稿が 5xx・タイムアウト・接続断で失敗したのにコメントは作成されていた場合、`review://status` が `pending` のまま残る不具合を修正した（#418）。再投稿はせずにコメントを読み戻し、今回の投稿と確認できれば完了として記録する。照合のため、両ツールの投稿の末尾に、表示されない一意なマーカー（HTML コメント）が付く。
 - GitHub Actions の CI にジョブ単位の最小権限を明示し、Code scanning の権限未指定の指摘に対応。
 - Codecov のアップロード認証を GitHub Actions の OIDC に移行し、アップロードを行うジョブにのみ `id-token: write` を付与。
 
